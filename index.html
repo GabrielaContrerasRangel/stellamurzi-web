@@ -466,6 +466,36 @@
     .parati{padding-bottom:calc(9.72vw + 2rem)!important}
     .promo{padding-top:calc(9.72vw + 2rem)}
   }
+
+  /* ============ REDISEÑO: portada lila y secciones con color y personalidad ============ */
+  /* Portada: la foto del espacio queda como textura suave y los textos pasan a blanco para que se lean */
+  .portada{background:linear-gradient(172deg,rgba(150,78,214,.93),rgba(186,98,206,.9)),url("fotos/estetica-desenfoque.jpg") center 75%/cover no-repeat #A25ADC}
+  .portada::before{background:radial-gradient(60% 70% at 50% 45%,rgba(255,255,255,.16),rgba(255,255,255,0) 100%)}
+  .portada .hola,.escenario .firma,.lema-movil{color:#fff;text-shadow:0 2px 14px rgba(80,25,115,.5)}
+  .portada .anillo .aro{stroke:var(--amarillo)}
+  .portada .brillo[style*="--lila"]{color:#fff!important}
+  .portada .punto[style*="--lila"]{background:#fff!important}
+
+  /* Cada sección con su color, su textura de puntitos y su título con contorno blanco (como el resto de la marca) */
+  .promo,.menu-trat,.equipos,.reserva,.donde,.blog,.preguntas{position:relative;overflow:hidden}
+  .promo>.wrap,.menu-trat>.wrap,.equipos>.wrap,.reserva>.wrap,.donde>.wrap,.blog>.wrap,.preguntas>.wrap{position:relative;z-index:3}
+  .promo{background-color:var(--rubor);background-image:radial-gradient(rgba(243,54,159,.17) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .menu-trat{background-color:var(--lila);background-image:radial-gradient(rgba(255,255,255,.24) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .menu-trat .intro{color:var(--blanco)}
+  .equipos{background-color:var(--crema);background-image:radial-gradient(rgba(162,90,220,.2) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .equipo{background:var(--blanco);box-shadow:0 18px 40px -26px rgba(120,40,80,.5)}
+  .equipo:nth-child(1){transform:rotate(-1.4deg)}.equipo:nth-child(2){transform:translateY(1rem) rotate(.8deg)}.equipo:nth-child(3){transform:rotate(1.4deg)}
+  .reserva{background-color:var(--amarillo);background-image:radial-gradient(rgba(243,54,159,.2) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .reserva .bajada{color:var(--tinta)}
+  .reserva form{background:var(--blanco);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 30px 60px -30px rgba(90,60,0,.45)}
+  .reserva .opciones label{background:var(--crema)}
+  .donde{background-color:var(--lila-claro);background-image:radial-gradient(rgba(243,54,159,.16) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .blog{background-color:var(--rubor);background-image:radial-gradient(rgba(162,90,220,.2) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .preguntas{background-color:var(--crema);background-image:radial-gradient(rgba(243,54,159,.15) 1.6px,transparent 1.9px);background-size:26px 26px}
+  .respuesta p{background:var(--blanco);box-shadow:0 4px 14px -8px rgba(120,40,80,.45)}
+  .menu-trat h2.contorno,.equipos h2.contorno,.reserva h2.contorno,.donde h2.contorno,.blog h2.contorno,.preguntas h2.contorno{color:var(--fucsia);-webkit-text-stroke:9px var(--blanco);paint-order:stroke fill}
+  .donde h2.contorno{margin-bottom:2rem}
+  @media(max-width:700px){.equipo:nth-child(n){transform:none}}
 </style>
 </head>
 <body>
@@ -642,6 +672,8 @@
 <!-- ============ PROMO ============ -->
 <!-- Banner para promocionar algo: cambiar etiqueta, título, texto, sello y fecha -->
 <section class="promo" id="promo">
+  <svg class="deco fucsia brillo" style="top:14%;left:5%;width:34px" aria-hidden="true"><use href="#d-corazon"/></svg>
+  <svg class="deco lila brillo b2" style="bottom:12%;right:6%;width:38px" aria-hidden="true"><use href="#d-estrella"/></svg>
   <div class="wrap">
     <div class="promo-caja">
       <svg class="rizo" viewBox="0 0 300 200" style="left:-20px;bottom:-30px;width:300px;stroke:var(--blanco);opacity:.5" aria-hidden="true"><path d="M0 170 C 60 150, 90 190, 130 160 C 170 130, 130 100, 110 130 C 90 160, 180 200, 300 120"/></svg>
@@ -662,8 +694,12 @@
 <!-- ============ MENÚ DE TRATAMIENTOS ============ -->
 <!-- Tratamientos de EJEMPLO: reemplazar con la lista real del formulario de Stella (nombre, descripción, duración y precio) -->
 <section class="menu-trat" id="servicios">
+  <svg class="deco amarilla brillo" style="top:7%;right:8%;width:44px" aria-hidden="true"><use href="#d-destello-lleno"/></svg>
+  <svg class="deco blanca brillo b2" style="top:30%;left:3%;width:30px" aria-hidden="true"><use href="#d-estrella"/></svg>
+  <svg class="deco blanca brillo b3" style="bottom:9%;right:5%;width:34px" aria-hidden="true"><use href="#d-corazon"/></svg>
+  <svg class="deco amarilla brillo b2" style="bottom:14%;left:7%;width:26px" aria-hidden="true"><use href="#d-rayitas"/></svg>
   <div class="wrap">
-    <h2 class="display">Menú de tratamientos</h2>
+    <h2 class="display contorno">Menú de tratamientos</h2>
     <p class="intro">Cada sesión empieza escuchándote. Elige por categoría y reserva el que te llame.</p>
     <div class="pestanas" role="tablist">
       <button type="button" role="tab" aria-selected="true" aria-controls="carta-facial" id="tab-facial">Facial</button>
@@ -695,8 +731,11 @@
 <!-- ============ EQUIPOS ============ -->
 <!-- Cambiar por los equipos reales de Stella: foto, nombre y para qué sirve -->
 <section class="equipos" id="equipos">
+  <svg class="deco fucsia brillo" style="top:8%;right:9%;width:40px" aria-hidden="true"><use href="#d-destello"/></svg>
+  <svg class="deco lila brillo b2" style="top:40%;left:2%;width:30px" aria-hidden="true"><use href="#d-corazon"/></svg>
+  <svg class="deco amarilla brillo b3" style="bottom:10%;right:4%;width:36px" aria-hidden="true"><use href="#d-estrella"/></svg>
   <div class="wrap">
-    <h2 class="display">Mis equipos</h2>
+    <h2 class="display contorno">Mis equipos</h2>
     <p class="intro">La tecnología que uso en cada sesión, elegida para cuidarte con seguridad.</p>
     <div class="rejilla-eq">
       <article class="equipo"><div class="foto-eq">Foto del equipo</div><div class="txt"><h3>Nombre del equipo</h3><p>Para qué sirve y qué vas a sentir en la sesión.</p></div></article>
@@ -708,8 +747,12 @@
 
 <!-- ============ RESERVA ============ -->
 <section class="reserva" id="reserva">
+  <svg class="deco fucsia brillo" style="top:9%;left:9%;width:42px" aria-hidden="true"><use href="#d-corazon"/></svg>
+  <svg class="deco blanca brillo b2" style="top:18%;right:8%;width:38px" aria-hidden="true"><use href="#d-destello-lleno"/></svg>
+  <svg class="deco lila brillo b3" style="bottom:8%;left:5%;width:34px" aria-hidden="true"><use href="#d-estrella"/></svg>
+  <svg class="deco fucsia brillo b2" style="bottom:12%;right:7%;width:30px" aria-hidden="true"><use href="#d-rayitas"/></svg>
   <div class="wrap">
-    <h2 class="display">Reserva tu cita</h2>
+    <h2 class="display contorno">Reserva tu cita</h2>
     <p class="bajada">Elige lo que quieres y cuándo. Al enviarlo se abre WhatsApp con todo listo y te confirmo yo misma.</p>
     <form id="form-reserva" novalidate>
       <fieldset>
@@ -757,8 +800,11 @@
 
 <!-- ============ DÓNDE ============ -->
 <section class="donde" id="donde">
+  <svg class="deco fucsia brillo" style="top:7%;right:10%;width:36px" aria-hidden="true"><use href="#d-corazon"/></svg>
+  <svg class="deco amarilla brillo b2" style="bottom:7%;left:4%;width:40px" aria-hidden="true"><use href="#d-destello-lleno"/></svg>
+  <svg class="deco lila brillo b3" style="bottom:10%;right:5%;width:32px" aria-hidden="true"><use href="#d-estrella"/></svg>
   <div class="wrap">
-    <h2 class="display">Aquí te espero</h2>
+    <h2 class="display contorno">Aquí te espero</h2>
     <div class="lugar">
       <img src="fotos/estetica.jpg" alt="Espacio de estética de Stella Murzi" loading="lazy">
       <div class="der">
@@ -786,12 +832,12 @@
 <!-- ============ BLOG ============ -->
 <!-- Artículos de ejemplo en la voz de Stella: que ella los revise antes de publicar -->
 <section class="blog" id="blog" style="position:relative">
-  <svg class="deco fucsia" style="top:5.5rem;left:52%;width:30px" aria-hidden="true"><use href="#d-destello"/></svg>
+  <svg class="deco fucsia" style="top:5.5rem;left:78%;width:30px" aria-hidden="true"><use href="#d-destello"/></svg>
   <svg class="deco lila" style="top:4rem;right:10%;width:28px" aria-hidden="true"><use href="#d-corazon"/></svg>
   <div class="wrap">
     <div class="cabeza">
       <div>
-        <h2 class="display">Tu fisio de confianza</h2>
+        <h2 class="display contorno">Tu fisio de confianza</h2>
         <p>Tips reales para el día a día de mamá, explicados como te los diría una amiga.</p>
       </div>
     </div>
@@ -893,8 +939,11 @@
 
 <!-- ============ PREGUNTAS ============ -->
 <section class="preguntas" id="preguntas">
+  <svg class="deco fucsia brillo" style="top:9%;left:7%;width:34px" aria-hidden="true"><use href="#d-estrella"/></svg>
+  <svg class="deco lila brillo b2" style="top:12%;right:8%;width:38px" aria-hidden="true"><use href="#d-destello"/></svg>
+  <svg class="deco amarilla brillo b3" style="bottom:8%;right:6%;width:32px" aria-hidden="true"><use href="#d-corazon"/></svg>
   <div class="wrap">
-    <h2 class="display">Me preguntan mucho</h2>
+    <h2 class="display contorno">Me preguntan mucho</h2>
     <p class="sub">Toca una pregunta y te respondo.</p>
     <div class="faq-grid">
     <aside class="insta" aria-label="Instagram de Stella">
