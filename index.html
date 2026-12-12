@@ -157,7 +157,9 @@
   .cinta .guia{fill:none;stroke:none}
   .cinta .banda{fill:none;stroke:var(--amarillo);stroke-width:58;stroke-linecap:round;stroke-linejoin:round}
   .cinta .letras text{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:27px;fill:var(--tinta);letter-spacing:.06em;text-transform:uppercase}
-  @media(max-width:700px){.cinta{height:170px;margin:-60px 0}}
+  @media(max-width:700px){.cinta{width:100%;height:170px;margin:-60px 0;overflow:hidden}
+    /* En celular los adornos no se montan sobre los textos */
+    section:not(.portada) .deco,section:not(.portada) .brillo{display:none!important}}
 
   /* ============ HISTORIA EN CARRUSEL ============ */
   .historia{background:var(--blanco);padding-top:5rem}
