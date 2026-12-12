@@ -503,15 +503,20 @@
     .lado{display:block}
   }
 
-  /* Líneas de la portada: la línea es continua (con los extremos difuminados) y un destello blanco la recorre envolviendo a Stella */
-  .portada .anillo .aro{stroke-dasharray:none;animation:none}
-  .portada .anillo .pulso{stroke:#fff;stroke-width:5;stroke-dasharray:110 890;animation:viaja 6.5s linear infinite;opacity:.95}
-  @media (prefers-reduced-motion:reduce){.portada .anillo .pulso{animation:none;display:none}}
-  /* La cinta de la portada se pega al borde de la foto (sin cuña blanca a la izquierda) */
+  /* Líneas de la portada: se mueven igual que antes (envolviendo a Stella); solo se difuminan los extremos del lado izquierdo para que no se vean cortados */
+  /* La cinta de la portada tiene los extremos altos y el lazo más abajo: queda pegada al borde de la foto y casi no necesita espacio vacío */
   @media(min-width:701px){
-    .cinta.cinta-portada{margin:-11.82vw 0 -7.62vw}
-    .portada{padding-bottom:calc(11.82vw + 2rem)}
-    .historia{padding-top:calc(7.62vw + 3rem)}
+    .cinta.cinta-portada{margin:-6.94vw 0 -12.5vw}
+    .portada{padding-bottom:calc(6.94vw + 1.5rem)}
+    .historia{padding-top:calc(9.8vw + 2rem)}
+  }
+  /* Stickers y perfil más cerca de Stella en pantallas anchas */
+  @media(min-width:1100px){
+    .s1{left:16%;top:50%}
+    .s2{right:16%;top:46%}
+    .s3{right:19%;top:66%}
+    .escenario .firma{left:13%}
+    a.perfil.p1{right:10%}
   }
 
   /* ===== RESERVA compacta: datos a la izquierda, calendario y horas a la derecha ===== */
@@ -666,9 +671,9 @@
 
 <div class="cinta cinta-portada" data-frase="La familia es para siempre" aria-hidden="true">
   <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
-    <path class="banda b1" d="M-120 215 C 160 155, 360 255, 560 210 C 720 175, 790 40, 680 26 C 663.20 24.04, 648.46 25.55, 636.12 29.70"/>
+    <path class="banda b1" d="M-120 120 C 160 90, 360 215, 560 195 C 720 178, 790 40, 680 26 C 663.20 24.04, 648.46 25.55, 636.12 29.70"/>
     <g class="letras capa1"></g>
-    <path class="banda b2" d="M636.12 29.70 C 560.31 55.17, 575.10 180.18, 760.00 212.00 C 980 250, 1190 125, 1560 155"/>
+    <path class="banda b2" d="M636.12 29.70 C 560.31 55.17, 575.10 180.18, 760.00 212.00 C 980 250, 1190 70, 1560 100"/>
     <g class="letras capa2"></g>
   </svg>
 </div>
@@ -1217,9 +1222,6 @@
   const chips=document.getElementById('asis-chips');
   CHIPS.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.addEventListener('click',()=>responde(t)); chips.appendChild(b); });
   document.getElementById('asis-form').addEventListener('submit',e=>{ e.preventDefault(); const i=document.getElementById('asis-texto'); const v=i.value.trim(); if(!v) return; i.value=''; responde(v); });
-
-  /* Destello que recorre la línea alrededor de Stella */
-  document.querySelectorAll('.anillo .aro').forEach(p=>{ const c=p.cloneNode(); c.classList.add('pulso'); p.after(c); });
 
   /* Aparición suave de bloques al hacer scroll */
   (()=>{
