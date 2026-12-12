@@ -503,8 +503,16 @@
     .lado{display:block}
   }
 
-  /* Líneas de la portada: continuas y con los extremos difuminados (antes se veían cortadas) */
+  /* Líneas de la portada: la línea es continua (con los extremos difuminados) y un destello blanco la recorre envolviendo a Stella */
   .portada .anillo .aro{stroke-dasharray:none;animation:none}
+  .portada .anillo .pulso{stroke:#fff;stroke-width:5;stroke-dasharray:110 890;animation:viaja 6.5s linear infinite;opacity:.95}
+  @media (prefers-reduced-motion:reduce){.portada .anillo .pulso{animation:none;display:none}}
+  /* La cinta de la portada se pega al borde de la foto (sin cuña blanca a la izquierda) */
+  @media(min-width:701px){
+    .cinta.cinta-portada{margin:-11.82vw 0 -7.62vw}
+    .portada{padding-bottom:calc(11.82vw + 2rem)}
+    .historia{padding-top:calc(7.62vw + 3rem)}
+  }
 
   /* ===== RESERVA compacta: datos a la izquierda, calendario y horas a la derecha ===== */
   fieldset[hidden]{display:none}
@@ -540,15 +548,6 @@
   .insta-marco iframe{border-radius:24px;background:#fff;height:440px}
 
   /* ===== MÁS DISEÑO de la segunda banda hacia abajo ===== */
-  /* Olas entre secciones (cada ola lleva el color de la sección de arriba) */
-  .menu-trat::before,.equipos::before,.reserva::before,.donde::before,.preguntas::before,footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(22px,3.6vw,52px);background-size:100% 100%;background-repeat:no-repeat;z-index:2;pointer-events:none}
-  .menu-trat::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FBE7EF' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  .equipos::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23A25ADC' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  .reserva::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFF8F3' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  .donde::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F2C400' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  .preguntas::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FBE7EF' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFF8F3' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
-  .menu-trat,.equipos,.reserva,.donde,.preguntas{padding-top:calc(6rem + 2.4vw)}
   /* Tercera cinta entre "Dónde estoy" y el blog (en escritorio, con espacio proporcional) */
   @media(min-width:701px){
     .donde{padding-bottom:calc(9.72vw + 2rem)}
@@ -665,7 +664,7 @@
   </div>
 </section>
 
-<div class="cinta" data-frase="La familia es para siempre" aria-hidden="true">
+<div class="cinta cinta-portada" data-frase="La familia es para siempre" aria-hidden="true">
   <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
     <path class="banda b1" d="M-120 215 C 160 155, 360 255, 560 210 C 720 175, 790 40, 680 26 C 663.20 24.04, 648.46 25.55, 636.12 29.70"/>
     <g class="letras capa1"></g>
@@ -1218,6 +1217,9 @@
   const chips=document.getElementById('asis-chips');
   CHIPS.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.addEventListener('click',()=>responde(t)); chips.appendChild(b); });
   document.getElementById('asis-form').addEventListener('submit',e=>{ e.preventDefault(); const i=document.getElementById('asis-texto'); const v=i.value.trim(); if(!v) return; i.value=''; responde(v); });
+
+  /* Destello que recorre la línea alrededor de Stella */
+  document.querySelectorAll('.anillo .aro').forEach(p=>{ const c=p.cloneNode(); c.classList.add('pulso'); p.after(c); });
 
   /* Aparición suave de bloques al hacer scroll */
   (()=>{
