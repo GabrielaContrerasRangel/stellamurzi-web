@@ -117,7 +117,9 @@
   .s1{left:6%;top:52%;--r:-7deg}.s2{right:7%;top:48%;--r:6deg}.s3{right:11%;top:68%;--r:-4deg}
   .escenario .firma{position:absolute;z-index:4;left:5%;bottom:12%;font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.2;color:var(--lila);transform:rotate(-6deg)}
   .pie-portada{position:relative;z-index:5;text-align:center;margin-top:1.4rem}
-  .pie-portada p.intro{max-width:32rem;margin:0 auto;color:var(--tinta-suave);font-size:1.08rem}
+  .pie-portada p.intro{max-width:34rem;margin:0 auto;color:var(--tinta);font-size:1.08rem;
+    background:rgba(255,248,243,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding:1rem 1.5rem;border-radius:24px;box-shadow:0 10px 28px -16px rgba(90,40,60,.35)}
   .acciones{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem;justify-content:center}
   .pop{opacity:0;transform:scale(.5) rotate(var(--r,0deg));animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards}
   .s1{animation-delay:1s}.s2{animation-delay:1.2s}.s3{animation-delay:1.4s}
@@ -149,7 +151,8 @@
     .perfil.p1{right:auto;left:2%;top:auto;bottom:3%}}
 
   /* ============ CINTA CON TEXTO (referencia 1) ============ */
-  .cinta{position:relative;z-index:6;height:250px;margin:-95px 0;pointer-events:none}
+  /* Escritorio y tablet: la cinta escala con el ancho de la pantalla para no tapar los botones ni los títulos */
+  .cinta{position:relative;z-index:6;height:auto;aspect-ratio:1440/280;min-height:170px;margin:0;pointer-events:none}
   .cinta svg{width:100%;height:100%;overflow:visible}
   .cinta .guia{fill:none;stroke:none}
   .cinta .banda{fill:none;stroke:var(--amarillo);stroke-width:58;stroke-linecap:round;stroke-linejoin:round}
@@ -353,7 +356,13 @@
 
   /* ============ PREGUNTAS COMO MENSAJES ============ */
   .preguntas{background:var(--blanco);padding-top:7rem}
-  .preguntas .wrap{max-width:760px}
+  .preguntas .wrap{max-width:1120px}
+  .faq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3rem;align-items:start}
+  .insta{display:flex;flex-direction:column;gap:1rem;align-items:center;text-align:center}
+  .insta .firma{color:var(--lila);font-size:1.6rem;line-height:1.2;transform:rotate(-2deg)}
+  .insta-marco{width:100%;max-width:420px;border-radius:28px;overflow:hidden;background:var(--blanco);box-shadow:0 0 0 2px #F1DED6,0 24px 50px -34px rgba(120,40,80,.45)}
+  .insta-marco iframe{display:block;width:100%;height:560px;border:0}
+  @media(max-width:820px){.faq-grid{grid-template-columns:1fr;gap:2.4rem}.insta{order:2}}
   .preguntas h2{text-align:center}
   .preguntas .sub{text-align:center;color:var(--tinta-suave);margin:.7rem 0 3rem}
   .dm{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.6rem}
@@ -879,6 +888,13 @@
   <div class="wrap">
     <h2 class="display">Me preguntan mucho</h2>
     <p class="sub">Toca una pregunta y te respondo.</p>
+    <div class="faq-grid">
+    <aside class="insta" aria-label="Instagram de Stella">
+      <p class="firma">Sígueme en Instagram</p>
+      <div class="insta-marco"><iframe src="https://www.instagram.com/fisiostellamurzi/embed" title="Publicaciones de @fisiostellamurzi en Instagram" loading="lazy" scrolling="no"></iframe></div>
+      <a class="btn btn-fucsia" href="https://www.instagram.com/fisiostellamurzi/" target="_blank" rel="noopener">Ver más en @fisiostellamurzi</a>
+    </aside>
+    <div class="faq">
     <div class="dm">
       <details><summary>¿Cómo reservo mi cita?</summary>
         <div class="respuesta"><span class="av">S</span><p>Llena el formulario de reserva. Se abre WhatsApp con tu mensaje listo y yo te confirmo la hora.</p></div></details>
@@ -898,6 +914,8 @@
     <div class="dm">
       <details><summary>¿Cómo se paga?</summary>
         <div class="respuesta"><span class="av">S</span><p>Te comparto las formas de pago cuando confirmamos tu cita por WhatsApp.</p></div></details>
+    </div>
+    </div>
     </div>
   </div>
 </section>
