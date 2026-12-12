@@ -152,7 +152,7 @@
 
   /* ============ CINTA CON TEXTO (referencia 1) ============ */
   /* Escritorio y tablet: la cinta escala con el ancho de la pantalla para no tapar los botones ni los títulos */
-  .cinta{position:relative;z-index:6;height:auto;aspect-ratio:1440/280;min-height:170px;margin:0;pointer-events:none}
+  .cinta{position:relative;z-index:6;height:auto;aspect-ratio:1440/280;margin:0;pointer-events:none}
   .cinta svg{width:100%;height:100%;overflow:visible}
   .cinta .guia{fill:none;stroke:none}
   .cinta .banda{fill:none;stroke:var(--amarillo);stroke-width:58;stroke-linecap:round;stroke-linejoin:round}
@@ -357,11 +357,11 @@
   /* ============ PREGUNTAS COMO MENSAJES ============ */
   .preguntas{background:var(--blanco);padding-top:7rem}
   .preguntas .wrap{max-width:1120px}
-  .faq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3rem;align-items:start}
+  .faq-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,520px);justify-content:center;gap:4rem;align-items:center}
   .insta{display:flex;flex-direction:column;gap:1rem;align-items:center;text-align:center}
   .insta .firma{color:var(--lila);font-size:1.6rem;line-height:1.2;transform:rotate(-2deg)}
   .insta-marco{width:100%;max-width:420px;border-radius:28px;overflow:hidden;background:var(--blanco);box-shadow:0 0 0 2px #F1DED6,0 24px 50px -34px rgba(120,40,80,.45)}
-  .insta-marco iframe{display:block;width:100%;height:560px;border:0}
+  .insta-marco iframe{display:block;width:100%;height:450px;border:0}
   @media(max-width:820px){.faq-grid{grid-template-columns:1fr;gap:2.4rem}.insta{order:2}}
   .preguntas h2{text-align:center}
   .preguntas .sub{text-align:center;color:var(--tinta-suave);margin:.7rem 0 3rem}
@@ -458,6 +458,14 @@
     .respuesta{animation:none}
     html{scroll-behavior:auto}
   }
+  /* Cintas en escritorio y tablet: la mitad de la cinta sobre cada sección, con espacio proporcional para no tapar nada */
+  @media(min-width:701px){
+    .cinta{margin:-9.72vw 0}
+    .portada{padding-bottom:calc(9.72vw + 2rem)}
+    .historia{padding-top:calc(9.72vw + 2rem)}
+    .parati{padding-bottom:calc(9.72vw + 2rem)!important}
+    .promo{padding-top:calc(9.72vw + 2rem)}
+  }
 </style>
 </head>
 <body>
@@ -544,7 +552,7 @@
   </div>
 </section>
 
-<div class="cinta" data-frase="La familia es para siempre" aria-hidden="true" style="background:linear-gradient(#FAF5F0 50%,#fff 50%)">
+<div class="cinta" data-frase="La familia es para siempre" aria-hidden="true">
   <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
     <path class="banda b1" d="M-120 215 C 160 155, 360 255, 560 210 C 720 175, 790 40, 680 26 C 663.20 24.04, 648.46 25.55, 636.12 29.70"/>
     <g class="letras capa1"></g>
@@ -622,7 +630,7 @@
   </div>
 </section>
 
-<div class="cinta" data-frase="All you need is love" aria-hidden="true" style="background:#fff">
+<div class="cinta" data-frase="All you need is love" aria-hidden="true">
   <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
     <path class="banda b1" d="M-120 70 C 220 120, 420 40, 640 85 C 810 120, 900 250, 790 262 C 774.60 263.68, 761.16 262.50, 750.01 259.13"/>
     <g class="letras capa1"></g>
@@ -783,7 +791,7 @@
   <div class="wrap">
     <div class="cabeza">
       <div>
-        <h2 class="display">El blog de tu fisio</h2>
+        <h2 class="display">Tu fisio de confianza</h2>
         <p>Tips reales para el día a día de mamá, explicados como te los diría una amiga.</p>
       </div>
     </div>
