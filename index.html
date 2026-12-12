@@ -502,6 +502,69 @@
     .escenario{max-width:min(1800px,97vw)}
     .lado{display:block}
   }
+
+  /* Líneas de la portada: continuas y con los extremos difuminados (antes se veían cortadas) */
+  .portada .anillo .aro{stroke-dasharray:none;animation:none}
+
+  /* ===== RESERVA compacta: datos a la izquierda, calendario y horas a la derecha ===== */
+  fieldset[hidden]{display:none}
+  .reserva .wrap{max-width:1040px}
+  .reserva form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem;row-gap:1rem;padding:2rem 2.2rem;align-items:start}
+  .reserva form>fieldset:nth-of-type(1){grid-column:1;grid-row:1}
+  .reserva form>.fila{grid-column:1;grid-row:2}
+  .reserva form>label{grid-column:1;grid-row:3}
+  .reserva form>.error{grid-column:1;grid-row:4;margin:0}
+  .reserva form>#btn-reservar{grid-column:1;grid-row:5}
+  .reserva form>.cal-aviso{grid-column:1;grid-row:6}
+  .reserva form>fieldset:nth-of-type(2){grid-column:2;grid-row:1 / span 3}
+  .reserva form>fieldset:nth-of-type(3){grid-column:2;grid-row:4 / span 3}
+  .reserva .calendario{padding:.7rem .8rem .8rem}
+  .reserva .cal-dias button{font-size:.88rem;border-radius:10px}
+  .reserva .cal-dias,.reserva .cal-sem{gap:.28rem}
+  .reserva .horas{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+  .reserva .horas button{padding:.55rem .3rem;font-size:.88rem}
+  @media(max-width:720px){
+    .reserva form{grid-template-columns:1fr;padding:1.5rem}
+    .reserva form>*{grid-column:1!important;grid-row:auto!important}
+    .reserva .cal-dias button{aspect-ratio:1.15}
+  }
+
+  /* ===== INSTAGRAM en cristal ===== */
+  .insta{position:relative;isolation:isolate}
+  .insta::before,.insta::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(4px)}
+  .insta::before{width:250px;height:250px;left:-28px;top:70px;background:radial-gradient(circle,rgba(243,54,159,.75),rgba(243,54,159,0) 70%)}
+  .insta::after{width:240px;height:240px;right:-24px;bottom:90px;background:radial-gradient(circle,rgba(162,90,220,.7),rgba(162,90,220,0) 70%)}
+  .insta-marco{padding:12px;border-radius:34px;background:rgba(255,255,255,.34);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 28px 60px -26px rgba(160,40,100,.5),inset 0 0 30px rgba(255,255,255,.35)}
+  .insta-marco iframe{border-radius:24px;background:#fff;height:440px}
+
+  /* ===== MÁS DISEÑO de la segunda banda hacia abajo ===== */
+  /* Olas entre secciones (cada ola lleva el color de la sección de arriba) */
+  .menu-trat::before,.equipos::before,.reserva::before,.donde::before,.preguntas::before,footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(22px,3.6vw,52px);background-size:100% 100%;background-repeat:no-repeat;z-index:2;pointer-events:none}
+  .menu-trat::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FBE7EF' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  .equipos::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23A25ADC' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  .reserva::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFF8F3' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  .donde::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23F2C400' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  .preguntas::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FBE7EF' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FFF8F3' d='M0 0H1440V28C1380 58 1320 58 1260 28S1140 -2 1080 28 960 58 900 28 780 -2 720 28 600 58 540 28 420 -2 360 28 240 58 180 28 60 -2 0 28Z'/%3E%3C/svg%3E")}
+  .menu-trat,.equipos,.reserva,.donde,.preguntas{padding-top:calc(6rem + 2.4vw)}
+  /* Tercera cinta entre "Dónde estoy" y el blog (en escritorio, con espacio proporcional) */
+  @media(min-width:701px){
+    .donde{padding-bottom:calc(9.72vw + 2rem)}
+    .blog{padding-top:calc(9.72vw + 2rem)}
+  }
+  /* Movimiento: aparición suave al hacer scroll y pequeñas reacciones al pasar el cursor */
+  .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rev.visto{opacity:1;transform:none}
+  .plato{transition:transform .25s ease,background .25s ease;border-radius:16px}
+  .plato:hover{transform:translateX(6px);background:#FFF5F9}
+  .equipo{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .equipo:hover{transform:translateY(-8px) rotate(0)!important;box-shadow:0 26px 46px -24px rgba(120,40,80,.6)}
+  .horario-caja,.cuadro-maps{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 22px 44px -28px rgba(120,40,130,.45)}
+  .btn-fucsia{transition:background .2s,transform .15s,box-shadow .2s}
+  .btn-fucsia:hover{transform:translateY(-2px) rotate(-1deg)}
+  @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.plato,.equipo,.btn-fucsia{transition:none}}
 </style>
 </head>
 <body>
@@ -548,12 +611,15 @@
       <img src="fotos/stella-recorte.webp" alt="Stella Murzi con su uniforme fucsia">
     </div>
     <svg class="anillo delante" viewBox="0 0 1202 1309" aria-hidden="true">
-      <defs><clipPath id="clip-delante" clipPathUnits="userSpaceOnUse"><rect x="-400" y="820" width="2000" height="1200"/></clipPath></defs>
-      <g clip-path="url(#clip-delante)"><path class="aro" pathLength="1000" d="M40 760 C 120 640, 260 700, 300 760 C 330 810, 270 850, 250 810 C 230 760, 330 690, 470 660 C 650 620, 900 600, 1010 640 C 1100 670, 1080 740, 1040 730 C 990 720, 1020 650, 1100 640 C 1180 630, 1205 720, 1150 800 C 1080 900, 800 985, 560 992 C 380 998, 230 962, 200 905 C 180 862, 232 842, 252 872 C 282 922, 200 1012, 110 1060"/></g>
+      <defs><clipPath id="clip-delante" clipPathUnits="userSpaceOnUse"><rect x="-400" y="820" width="2000" height="1200"/></clipPath>
+        <!-- Difumina los extremos de la línea para que no se vea cortada -->
+        <linearGradient id="g-aro" gradientUnits="userSpaceOnUse" x1="95" y1="0" x2="215" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <mask id="m-aro" maskUnits="userSpaceOnUse" x="-400" y="-600" width="2000" height="2600"><rect x="-400" y="-600" width="2000" height="2600" fill="url(#g-aro)"/></mask></defs>
+      <g clip-path="url(#clip-delante)" mask="url(#m-aro)"><path class="aro" pathLength="1000" d="M40 760 C 120 640, 260 700, 300 760 C 330 810, 270 850, 250 810 C 230 760, 330 690, 470 660 C 650 620, 900 600, 1010 640 C 1100 670, 1080 740, 1040 730 C 990 720, 1020 650, 1100 640 C 1180 630, 1205 720, 1150 800 C 1080 900, 800 985, 560 992 C 380 998, 230 962, 200 905 C 180 862, 232 842, 252 872 C 282 922, 200 1012, 110 1060"/></g>
     </svg>
     <svg class="anillo atras" viewBox="0 0 1202 1309" aria-hidden="true">
       <defs><clipPath id="clip-atras" clipPathUnits="userSpaceOnUse"><rect x="-400" y="-600" width="2000" height="1420"/></clipPath></defs>
-      <g clip-path="url(#clip-atras)"><path class="aro" pathLength="1000" d="M40 760 C 120 640, 260 700, 300 760 C 330 810, 270 850, 250 810 C 230 760, 330 690, 470 660 C 650 620, 900 600, 1010 640 C 1100 670, 1080 740, 1040 730 C 990 720, 1020 650, 1100 640 C 1180 630, 1205 720, 1150 800 C 1080 900, 800 985, 560 992 C 380 998, 230 962, 200 905 C 180 862, 232 842, 252 872 C 282 922, 200 1012, 110 1060"/></g>
+      <g clip-path="url(#clip-atras)" mask="url(#m-aro)"><path class="aro" pathLength="1000" d="M40 760 C 120 640, 260 700, 300 760 C 330 810, 270 850, 250 810 C 230 760, 330 690, 470 660 C 650 620, 900 600, 1010 640 C 1100 670, 1080 740, 1040 730 C 990 720, 1020 650, 1100 640 C 1180 630, 1205 720, 1150 800 C 1080 900, 800 985, 560 992 C 380 998, 230 962, 200 905 C 180 862, 232 842, 252 872 C 282 922, 200 1012, 110 1060"/></g>
     </svg>
     <svg class="brillo" style="top:22%;left:27%;width:54px;color:var(--lila)" aria-hidden="true"><use href="#d-estrella"/></svg>
     <svg class="brillo b2" style="top:30%;left:12%;width:56px;color:var(--lila)" aria-hidden="true"><use href="#d-destello"/></svg>
@@ -845,6 +911,15 @@
     </div>
   </div>
 </section>
+
+<div class="cinta" data-frase="Cuidarte no es egoísmo" aria-hidden="true">
+  <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
+    <path class="banda b1" d="M-120 70 C 220 120, 420 40, 640 85 C 810 120, 900 250, 790 262 C 774.60 263.68, 761.16 262.50, 750.01 259.13"/>
+    <g class="letras capa1"></g>
+    <path class="banda b2" d="M750.01 259.13 C 681.51 238.42, 699.40 135.10, 880.00 105.00 C 1090 70, 1300 165, 1560 115"/>
+    <g class="letras capa2"></g>
+  </svg>
+</div>
 
 <!-- ============ BLOG ============ -->
 <!-- Artículos de ejemplo en la voz de Stella: que ella los revise antes de publicar -->
@@ -1143,6 +1218,14 @@
   const chips=document.getElementById('asis-chips');
   CHIPS.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.addEventListener('click',()=>responde(t)); chips.appendChild(b); });
   document.getElementById('asis-form').addEventListener('submit',e=>{ e.preventDefault(); const i=document.getElementById('asis-texto'); const v=i.value.trim(); if(!v) return; i.value=''; responde(v); });
+
+  /* Aparición suave de bloques al hacer scroll */
+  (()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const els=document.querySelectorAll('.promo-caja,.insta-marco,.dm,.reserva form,.horario-caja,.cuadro-maps,h2.contorno');
+    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('visto'); io.unobserve(x.target); } }),{threshold:.1});
+    els.forEach(e=>{ e.classList.add('rev'); io.observe(e); });
+  })();
 
   /* Barra de promo */
   document.querySelector('#aviso-promo button').addEventListener('click',()=> document.getElementById('aviso-promo').remove());
