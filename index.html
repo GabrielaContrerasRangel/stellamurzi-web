@@ -496,6 +496,12 @@
   .menu-trat h2.contorno,.equipos h2.contorno,.reserva h2.contorno,.donde h2.contorno,.blog h2.contorno,.preguntas h2.contorno{color:var(--fucsia);-webkit-text-stroke:9px var(--blanco);paint-order:stroke fill}
   .donde h2.contorno{margin-bottom:2rem}
   @media(max-width:700px){.equipo:nth-child(n){transform:none}}
+  /* Portada en pantallas anchas: el escenario se ensancha y los adornos llenan los lados */
+  .lado{display:none}
+  @media(min-width:1100px){
+    .escenario{max-width:min(1800px,97vw)}
+    .lado{display:block}
+  }
 </style>
 </head>
 <body>
@@ -571,6 +577,17 @@
     <span class="sticker lila pop s2">Mamá de dos</span>
     <span class="sticker pop s3">Desde 2014</span>
     <p class="firma">Si eres mamá,<br>ya somos amigas</p>
+    <!-- Adornos laterales: solo se ven en pantallas anchas, para que la portada no quede vacía a los lados -->
+    <svg class="lado deco blanca brillo" style="left:3%;top:12%;width:96px" aria-hidden="true"><use href="#d-estrella"/></svg>
+    <svg class="lado deco amarilla brillo b2" style="left:13%;top:8%;width:64px" aria-hidden="true"><use href="#d-rayitas"/></svg>
+    <svg class="lado deco blanca brillo b3" style="left:2%;top:34%;width:120px" aria-hidden="true"><use href="#d-destello"/></svg>
+    <svg class="lado deco amarilla brillo" style="left:15%;top:40%;width:60px" aria-hidden="true"><use href="#d-corazon"/></svg>
+    <svg class="lado deco blanca brillo b2" style="left:10%;top:84%;width:70px" aria-hidden="true"><use href="#d-asterisco"/></svg>
+    <svg class="lado deco amarilla brillo b2" style="right:3%;top:8%;width:110px" aria-hidden="true"><use href="#d-destello-lleno"/></svg>
+    <svg class="lado deco blanca brillo" style="right:14%;top:10%;width:60px" aria-hidden="true"><use href="#d-rayitas"/></svg>
+    <svg class="lado deco blanca brillo b3" style="right:2%;top:44%;width:100px" aria-hidden="true"><use href="#d-corazon"/></svg>
+    <svg class="lado deco amarilla brillo" style="right:15%;top:34%;width:56px" aria-hidden="true"><use href="#d-asterisco"/></svg>
+    <svg class="lado deco blanca brillo b2" style="right:6%;top:80%;width:86px" aria-hidden="true"><use href="#d-estrella"/></svg>
   </div>
   <div class="wrap pie-portada">
     <p class="lema-movil">Si eres mamá, ya somos amigas</p>
